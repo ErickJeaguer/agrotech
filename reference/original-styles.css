@@ -1,0 +1,679 @@
+/* Updated font imports and modern CSS reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Modern color palette with better contrast */
+  --primary-green: #2d5016;
+  --secondary-green: #4a7c23;
+  --accent-green: #6ba832;
+  --light-green: #e8f5e0;
+  --cream: #faf8f3;
+  --warm-white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-medium: #4a4a4a;
+  --text-light: #6b7280;
+  --border-light: #e5e7eb;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-strong: rgba(45, 80, 22, 0.15);
+  --gradient-primary: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent-green) 0%, var(--secondary-green) 100%);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--cream) 0%, #f0f4e8 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+  color: var(--text-dark);
+  font-weight: 400;
+}
+
+.container {
+  min-height: 100vh;
+  position: relative;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.page.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* Enhanced logo section with brand elements */
+.logo-container {
+  margin-bottom: 3rem;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 4px 8px var(--shadow-light));
+  margin-bottom: 1rem;
+}
+
+.logo-small {
+  width: 80px;
+  height: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 2px 4px var(--shadow-light));
+  margin-bottom: 1.5rem;
+}
+
+.brand-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+/* Modern button design with icons and better states */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.main-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 2rem;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.main-button:hover::before {
+  left: 100%;
+}
+
+.main-button.primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--shadow-strong);
+}
+
+.main-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow-strong);
+}
+
+.main-button.secondary {
+  background: var(--warm-white);
+  color: var(--primary-green);
+  border: 2px solid var(--primary-green);
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.main-button.secondary:hover {
+  background: var(--light-green);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-medium);
+}
+
+.main-button.guest {
+  background: var(--warm-white);
+  color: var(--text-medium);
+  border: 2px solid var(--border-light);
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.main-button.guest:hover {
+  background: var(--text-medium);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-medium);
+}
+
+.button-icon {
+  font-size: 1.2rem;
+}
+
+/* Enhanced form container with modern design */
+.form-container {
+  background: var(--warm-white);
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--shadow-medium);
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(10px);
+}
+
+.form-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-title {
+  color: var(--primary-green);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.form-subtitle {
+  color: var(--text-medium);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row.two-columns {
+  flex-direction: column;
+}
+
+.input-group {
+  text-align: left;
+  flex: 1;
+}
+
+.input-group label {
+  display: block;
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: var(--warm-white);
+  font-family: inherit;
+}
+
+.input-group input::placeholder {
+  color: var(--text-light);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 4px rgba(107, 168, 50, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Modern submit button with arrow animation */
+.submit-button {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 1.25rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow-strong);
+}
+
+.button-arrow {
+  transition: transform 0.3s ease;
+}
+
+.submit-button:hover .button-arrow {
+  transform: translateX(4px);
+}
+
+.back-button {
+  background: transparent;
+  color: var(--text-medium);
+  border: 2px solid var(--border-light);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem;
+}
+
+.back-button:hover {
+  background: var(--text-medium);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Enhanced guest page design */
+.guest-content {
+  background: var(--warm-white);
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--shadow-medium);
+  border: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.guest-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.guest-title {
+  color: var(--primary-green);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.guest-subtitle {
+  color: var(--text-medium);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.guest-welcome {
+  margin-bottom: 2rem;
+}
+
+.guest-message {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.guest-features h3 {
+  color: var(--primary-green);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.features-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--light-green);
+  border-radius: 12px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.guest-cta {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--light-green);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.guest-cta p {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+.guest-cta strong {
+  color: var(--primary-green);
+}
+
+/* Enhanced error and success messages */
+.error-message {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  display: none;
+  padding: 0.5rem;
+  background: #fef2f2;
+  border-radius: 6px;
+  border-left: 3px solid #dc2626;
+}
+
+.error-message.show {
+  display: block;
+}
+
+.input-group.error input,
+.input-group.error select {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+.success-message {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: none;
+  border-left: 4px solid #22c55e;
+  font-weight: 500;
+}
+
+.success-message.show {
+  display: block;
+}
+
+/* Enhanced responsive design */
+@media (min-width: 640px) {
+  .content {
+    max-width: 480px;
+  }
+
+  .brand-title {
+    font-size: 3rem;
+  }
+
+  .brand-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .logo {
+    width: 140px;
+  }
+
+  .logo-small {
+    width: 100px;
+  }
+
+  .form-row.two-columns {
+    flex-direction: row;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .content {
+    max-width: 520px;
+  }
+
+  .form-container,
+  .guest-content {
+    padding: 3rem;
+  }
+
+  .main-button {
+    font-size: 1.2rem;
+    padding: 1.5rem 2.5rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: 3rem 2rem;
+  }
+
+  .content {
+    max-width: 600px;
+  }
+
+  .buttons-container {
+    gap: 1.5rem;
+  }
+}
+
+/* Added smooth animations and micro-interactions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page.active .content {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.input-group input:valid {
+  border-color: var(--accent-green);
+}
+
+/* Enhanced focus states for accessibility */
+.main-button:focus,
+.submit-button:focus,
+.back-button:focus {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+}
+
+/* Role Selection Page Styles */
+.role-selection {
+  text-align: center;
+}
+
+.role-question {
+  color: var(--primary-green);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.role-button {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--warm-white);
+  border: 2px solid var(--border-light);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(107, 168, 50, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.role-button:hover::before {
+  left: 100%;
+}
+
+.role-button:hover {
+  border-color: var(--accent-green);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.role-button.buyer:hover {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: #0ea5e9;
+}
+
+.role-button.seller:hover {
+  background: linear-gradient(135deg, var(--light-green) 0%, #dcfce7 100%);
+  border-color: var(--accent-green);
+}
+
+.role-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light-green);
+  border-radius: 12px;
+}
+
+.role-button.buyer .role-icon {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.role-content {
+  flex: 1;
+}
+
+.role-title {
+  color: var(--primary-green);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.role-button.buyer .role-title {
+  color: #0369a1;
+}
+
+.role-description {
+  color: var(--text-medium);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.role-arrow {
+  font-size: 1.5rem;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.role-button:hover .role-arrow {
+  color: var(--accent-green);
+  transform: translateX(4px);
+}
+
+.role-button.buyer:hover .role-arrow {
+  color: #0ea5e9;
+}
+
+/* Enhanced responsive design for role selection */
+@media (min-width: 640px) {
+  .role-options {
+    gap: 2rem;
+  }
+
+  .role-button {
+    padding: 2rem;
+  }
+
+  .role-icon {
+    font-size: 3rem;
+    width: 80px;
+    height: 80px;
+  }
+
+  .role-title {
+    font-size: 1.5rem;
+  }
+
+  .role-description {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .role-question {
+    font-size: 1.5rem;
+  }
+}

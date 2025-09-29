@@ -1,0 +1,486 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+
+  /* AGROTECH Color System - Based on original design */
+  --primary-green: #2d5016;
+  --secondary-green: #4a7c23;
+  --accent-green: #6ba832;
+  --light-green: #e8f5e0;
+  --cream: #faf8f3;
+  --warm-white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-medium: #4a4a4a;
+  --text-light: #6b7280;
+  --border-light: #e5e7eb;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-strong: rgba(45, 80, 22, 0.15);
+  --success-green: #4caf50;
+
+  /* Design tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Global styles matching original design */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--cream) 0%, #f0f4e8 100%);
+  min-height: 100vh;
+  line-height: 1.5;
+  color: var(--text-dark);
+  font-weight: 400;
+  /* Mobile-first typography - 14px on mobile, 16px on tablet+ */
+  font-size: 14px;
+}
+
+@media (min-width: 481px) {
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Mobile-first responsive container padding system */
+.container-padding {
+  padding: 12px;
+}
+
+@media (min-width: 481px) {
+  .container-padding {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-padding {
+    padding: 24px;
+  }
+}
+
+/* Mobile-first responsive typography scale */
+.title-responsive {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 481px) {
+  .title-responsive {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title-responsive {
+    font-size: 32px;
+  }
+}
+
+.header-responsive {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 481px) {
+  .header-responsive {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-responsive {
+    font-size: 24px;
+  }
+}
+
+.subtitle-responsive {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (min-width: 481px) {
+  .subtitle-responsive {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .subtitle-responsive {
+    font-size: 20px;
+  }
+}
+
+.body-responsive {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 481px) {
+  .body-responsive {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Mobile-first button system with 44x44px minimum touch targets */
+.btn-primary {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (min-width: 481px) {
+  .btn-primary {
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+}
+
+/* Mobile-first form input system with full width on mobile */
+.form-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 2px solid var(--border-light);
+  transition: all 0.3s ease;
+  line-height: 1.4;
+}
+
+@media (min-width: 481px) {
+  .form-input {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+}
+
+/* 12-column fluid grid system with mobile-first breakpoints */
+.responsive-grid {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.product-grid {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  grid-template-columns: 1fr;
+}
+
+/* Mobile: 1 column (< 480px) */
+.responsive-grid {
+  grid-template-columns: 1fr;
+}
+
+.product-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Tablet: 2 columns (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Desktop: 3-4 columns (> 1024px) */
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Responsive profile picture sizing */
+.profile-picture {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media (min-width: 481px) {
+  .profile-picture {
+    width: 100px;
+    height: 100px;
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+  }
+}
+
+/* Success message styling */
+.success-message {
+  width: 80%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: var(--success-green);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Enhanced card spacing system */
+.card-spacing {
+  padding: 16px;
+}
+
+@media (min-width: 481px) {
+  .card-spacing {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-spacing {
+    padding: 24px;
+  }
+}
+
+/* Logo responsive sizing */
+.logo-responsive {
+  width: 40px;
+  height: 40px;
+  margin: 16px;
+}
+
+@media (min-width: 481px) {
+  .logo-responsive {
+    width: 44px;
+    height: 44px;
+    margin: 16px;
+  }
+}
+
+/* Touch-friendly navigation targets */
+.nav-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* Custom utility classes matching original design */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--accent-green) 0%, var(--secondary-green) 100%);
+}
+
+.shadow-agrotech {
+  box-shadow: 0 8px 32px var(--shadow-medium);
+}
+
+.shadow-agrotech-strong {
+  box-shadow: 0 8px 20px var(--shadow-strong);
+}
+
+/* Button animations from original */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-shimmer:hover::before {
+  left: 100%;
+}
+
+/* Fade in animation from original */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
