@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - AgroTech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/agrotech-logo-0ustZUoGhXPYfGnlHnsv9W4XMSeNbd.png" alt="AgroTech Logo">
+            </a>
+            
+            <div class="search-bar">
+                <input type="search" placeholder="Buscar productos, categorías..." id="searchInput">
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="notificationBtn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" id="cartBtn">
+                    <span class="icon">🛒</span>
+                    <span class="badge">2</span>
+                </button>
+                <a href="admin.html" class="user-profile">
+                    <span class="avatar">AG</span>
+                    <span class="user-name">Equipo AgroTech</span>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Marketplace Content -->
+    <main class="marketplace">
+        <div class="container marketplace-container">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filters-header">
+                    <h3>Filtros</h3>
+                    <button class="btn-text" id="clearFilters">Limpiar</button>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Categoría</h4>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="frutas">
+                        <span>Frutas (1,200)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="vegetales">
+                        <span>Vegetales (800)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="granos">
+                        <span>Granos (500)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="category" value="maquinaria">
+                        <span>Maquinaria (300)</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Precio</h4>
+                    <div class="price-inputs">
+                        <input type="number" placeholder="Mín" class="price-input">
+                        <span>-</span>
+                        <input type="number" placeholder="Máx" class="price-input">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Ubicación</h4>
+                    <select class="select-input">
+                        <option>Todas las ubicaciones</option>
+                        <option>Ecuador</option>
+                        <option>Colombia</option>
+                        <option>Perú</option>
+                        <option>México</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Calificación</h4>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="rating" value="5">
+                        <span>⭐⭐⭐⭐⭐ (5)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="rating" value="4">
+                        <span>⭐⭐⭐⭐ y más (4+)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="rating" value="3">
+                        <span>⭐⭐⭐ y más (3+)</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary btn-block">Aplicar Filtros</button>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="products-section">
+                <div class="products-header">
+                    <div>
+                        <h1>Marketplace de Productos</h1>
+                        <p class="text-muted">Mostrando 2,847 productos</p>
+                    </div>
+                    <div class="products-controls">
+                        <button class="btn btn-outline" id="toggleFilters">
+                            <span>🔧</span> Filtros
+                        </button>
+                        <select class="select-input">
+                            <option>Más Relevantes</option>
+                            <option>Menor Precio</option>
+                            <option>Mayor Precio</option>
+                            <option>Más Recientes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be inserted here by JavaScript -->
+                </div>
+
+                <div class="pagination">
+                    <button class="btn btn-outline">Anterior</button>
+                    <button class="btn btn-primary">1</button>
+                    <button class="btn btn-outline">2</button>
+                    <button class="btn btn-outline">3</button>
+                    <button class="btn btn-outline">...</button>
+                    <button class="btn btn-outline">10</button>
+                    <button class="btn btn-outline">Siguiente</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTech Admin Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-logo">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/agrotech-logo-0ustZUoGhXPYfGnlHnsv9W4XMSeNbd.png" alt="AgroTech">
+        </div>
+
+        <nav class="admin-nav">
+            <a href="#panel" class="admin-nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>Panel</span>
+            </a>
+            <a href="#usuarios" class="admin-nav-item">
+                <span class="nav-icon">👥</span>
+                <span>Usuarios</span>
+            </a>
+            <a href="#organizaciones" class="admin-nav-item">
+                <span class="nav-icon">🏢</span>
+                <span>Organizaciones</span>
+            </a>
+            <a href="#catalogo" class="admin-nav-item">
+                <span class="nav-icon">📋</span>
+                <span>Catálogo</span>
+            </a>
+            <a href="#parametros" class="admin-nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Parámetros</span>
+            </a>
+            <a href="#plantillas" class="admin-nav-item">
+                <span class="nav-icon">📄</span>
+                <span>Plantillas</span>
+            </a>
+            <a href="#precios" class="admin-nav-item">
+                <span class="nav-icon">💰</span>
+                <span>Precios</span>
+            </a>
+            <a href="#comercial" class="admin-nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Comercial</span>
+            </a>
+            <a href="#planes" class="admin-nav-item">
+                <span class="nav-icon">📦</span>
+                <span>Planes</span>
+            </a>
+            <a href="#reputacion" class="admin-nav-item">
+                <span class="nav-icon">⭐</span>
+                <span>Reputación</span>
+            </a>
+            <a href="#auditoria" class="admin-nav-item">
+                <span class="nav-icon">🔍</span>
+                <span>Auditoría</span>
+            </a>
+        </nav>
+
+        <div class="admin-user">
+            <div class="admin-user-avatar">N</div>
+            <div class="admin-user-info">
+                <div class="admin-user-label">MODO</div>
+                <div class="admin-user-name">Administrativo</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main class="admin-main">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-search">
+                <input type="search" placeholder="Buscar registros, usuarios, organizaciones...">
+            </div>
+            
+            <div class="admin-header-actions">
+                <button class="icon-btn">
+                    <span class="icon">🔔</span>
+                </button>
+                <div class="admin-profile">
+                    <div class="avatar avatar-green">AG</div>
+                    <div>
+                        <div class="admin-profile-name">Equipo AgroTech</div>
+                        <div class="admin-profile-role">Administrador</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="admin-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">184</div>
+                    <div class="stat-label">Últimos 30 días</div>
+                    <div class="stat-change positive">+12%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Piladoras y centros</div>
+                    <div class="stat-change positive">+3</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">31</div>
+                    <div class="stat-label">Suscripciones activas</div>
+                    <div class="stat-change positive">+5%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">$33.5</div>
+                    <div class="stat-label">Arroz • Guayas</div>
+                    <div class="stat-badge">Estable</div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="action-header">
+                        <span class="action-icon green">👤</span>
+                        <span class="action-label">USUARIO</span>
+                    </div>
+                    <h3>Nuevo usuario administrativo</h3>
+                    <p>Crea operadores, administradores o productores manualmente.</p>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-header">
+                        <span class="action-icon green">➕</span>
+                        <span class="action-label">OPORTUNIDAD</span>
+                    </div>
+                    <h3>Nueva demanda de piladora</h3>
+                    <p>Registra precios mínimos validados y cantidades disponibles.</p>
+                </div>
+            </div>
+
+            <!-- Recent Users Table -->
+            <div class="admin-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Usuarios recientes</h2>
+                        <p class="text-muted">Control de accesos administrativos y operadores.</p>
+                    </div>
+                    <span class="badge-info">+3 nuevos hoy</span>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>TELÉFONO</th>
+                                <th>ROL</th>
+                                <th>CORREO</th>
+                                <th>CREADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>+593999999999</td>
+                                <td><span class="badge badge-primary">ADMIN</span></td>
+                                <td>admin@agrotech.ec</td>
+                                <td>07 nov 2025</td>
+                            </tr>
+                            <tr>
+                                <td>+593888888888</td>
+                                <td><span class="badge badge-secondary">ORG_OPERATOR</span></td>
+                                <td>operaciones@piladoraeloro.ec</td>
+                                <td>07 nov 2025</td>
+                            </tr>
+                            <tr>
+                                <td>+593777777777</td>
+                                <td><span class="badge badge-success">FARMER</span></td>
+                                <td>farmer.demo@agrotech.ec</td>
+                                <td>07 nov 2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="admin-grid-2">
+                <!-- Pricing Table -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Pricing monitoreado</h2>
+                        <p class="text-muted">Basado en overrides de /pricing/admin/min</p>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PRODUCTO</th>
+                                    <th>PROVINCIA</th>
+                                    <th>PRECIO MÍNIMO</th>
+                                    <th>VIGENTE DESDE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Arroz Cáscara</td>
+                                    <td>09</td>
+                                    <td>$33,50</td>
+                                    <td>07 nov 2025</td>
+                                </tr>
+                                <tr>
+                                    <td>Maíz Seco</td>
+                                    <td>12</td>
+                                    <td>$21,75</td>
+                                    <td>07 nov 2025</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Plans Table -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Planes</h2>
+                        <button class="btn btn-outline btn-sm">➕</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PLAN</th>
+                                    <th>PRECIO</th>
+                                    <th>CARACTERÍSTICAS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Plan Básico</td>
+                                    <td>$5,00</td>
+                                    <td>max_ofertas_dia</td>
+                                </tr>
+                                <tr>
+                                    <td>Plan Pro</td>
+                                    <td>$25,00</td>
+                                    <td>max_ofertas_dia, dashboard</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
